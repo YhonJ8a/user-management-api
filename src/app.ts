@@ -1,5 +1,10 @@
 import 'reflect-metadata';
 import express, { Application, Request, Response } from 'express';
+import useRoutes from './routes/Routes';
+import {
+    errorHandler,
+    notFoundHandler,
+} from './middlewares/Errorhandler.middleware';
 
 const app: Application = express();
 
@@ -16,5 +21,11 @@ app.get('/health', (_req: Request, res: Response) => {
     });
 });
 
+// ─── API Routes ───────────────────────────────────────────────────────────────
+app.use('/api', useRoutes);
+
+// ─── Error Handling (order matters — always last) ─────────────────────────────
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 export default app;
