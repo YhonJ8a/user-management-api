@@ -42,7 +42,7 @@ export const updateUserSchema = z.object({
     firstName: z.string().min(2).max(100).trim().optional(),
     lastName: z.string().min(2).max(100).trim().optional(),
     email: z.string().email().toLowerCase().trim().optional(),
-    phone: z.string().regex(/^\+?[\d\s\-().]{7,20}$/).optional().nullable(),
+    phone: z.string().regex(/^\+?[\d\s\-().]{7,20}$/).optional(),
     role: z.nativeEnum(UserRole).optional(),
     status: z.nativeEnum(UserStatus).optional(),
 });
