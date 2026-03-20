@@ -1,15 +1,15 @@
 import { DataSource } from 'typeorm';
+import { User } from '../entities/User';
 
 const isTest = process.env.NODE_ENV === 'test';
 const dbType = (process.env.DB_TYPE as 'mysql' | 'postgres') || 'mysql';
 
-// Use in-memory MySQL for tests
 const testDataSource = new DataSource({
     type: 'mysql',
     database: ':memory:',
     synchronize: true,
     logging: false,
-    entities: [],
+    entities: [User],
 });
 
 const mySqlDataSource = new DataSource({
@@ -22,7 +22,7 @@ const mySqlDataSource = new DataSource({
     ssl: process.env.NODE_ENV === "production" ? { rejectUnauthorized: false } : false,
     synchronize: true,
     logging: process.env.NODE_ENV === 'development',
-    entities: [],
+    entities: [User],
 });
 
 const postgresDataSource = new DataSource({
@@ -34,7 +34,7 @@ const postgresDataSource = new DataSource({
     database: process.env.DB_DATABASE || 'user_management',
     synchronize: process.env.NODE_ENV !== 'production',
     logging: process.env.NODE_ENV === 'development',
-    entities: [],
+    entities: [User],
     ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
 });
 
