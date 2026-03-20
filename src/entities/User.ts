@@ -30,7 +30,6 @@ export class User {
     @Column({ length: 100 })
     lastName!: string;
 
-    @Index({ unique: true })
     @Column({ length: 255, unique: true })
     email!: string;
 

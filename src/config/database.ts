@@ -1,5 +1,6 @@
 import { DataSource } from 'typeorm';
 import { User } from '../entities/User';
+import { WebhookEvent } from '../entities/WebhookEvent';
 
 const isTest = process.env.NODE_ENV === 'test';
 const dbType = (process.env.DB_TYPE as 'mysql' | 'postgres') || 'mysql';
@@ -9,20 +10,20 @@ const testDataSource = new DataSource({
     database: ':memory:',
     synchronize: true,
     logging: false,
-    entities: [User],
+    entities: [User, WebhookEvent],
 });
 
 const mySqlDataSource = new DataSource({
     type: 'mysql',
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT),
-    username: process.env.DB_USER,
+    username: process.env.DB_USERNAME,
     password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME,
+    database: process.env.DB_DATABASE,
     ssl: process.env.NODE_ENV === "production" ? { rejectUnauthorized: false } : false,
-    synchronize: true,
-    logging: process.env.NODE_ENV === 'development',
-    entities: [User],
+    synchronize: process.env.NODE_ENV !== 'production',
+    logging: false,
+    entities: [User, WebhookEvent],
 });
 
 const postgresDataSource = new DataSource({
@@ -33,8 +34,8 @@ const postgresDataSource = new DataSource({
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_DATABASE || 'user_management',
     synchronize: process.env.NODE_ENV !== 'production',
-    logging: process.env.NODE_ENV === 'development',
-    entities: [User],
+    logging: false,
+    entities: [User, WebhookEvent],
     ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
 });
 
