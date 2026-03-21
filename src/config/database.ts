@@ -3,11 +3,12 @@ import { User } from '../entities/User';
 import { WebhookEvent } from '../entities/WebhookEvent';
 
 const isTest = process.env.NODE_ENV === 'test';
-const dbType = (process.env.DB_TYPE as 'mysql' | 'postgres') || 'mysql';
+const dbType = (process.env.DB_TYPE as 'mysql' | 'sqlite') || 'mysql';
 
 const testDataSource = new DataSource({
-    type: 'mysql',
+    type: 'sqlite',
     database: ':memory:',
+    dropSchema: true,
     synchronize: true,
     logging: false,
     entities: [User, WebhookEvent],
@@ -26,21 +27,17 @@ const mySqlDataSource = new DataSource({
     entities: [User, WebhookEvent],
 });
 
-const postgresDataSource = new DataSource({
-    type: 'postgres',
-    host: process.env.DB_HOST || 'localhost',
-    port: Number(process.env.DB_PORT) || 5432,
-    username: process.env.DB_USERNAME || 'postgres',
-    password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_DATABASE || 'user_management',
-    synchronize: process.env.NODE_ENV !== 'production',
+const sqliteDataSource = new DataSource({
+    type: 'sqlite',
+    database: ':memory:',
+    dropSchema: true,
+    synchronize: true,
     logging: false,
     entities: [User, WebhookEvent],
-    ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false,
 });
 
 export const AppDataSource: DataSource = isTest
     ? testDataSource
-    : dbType === 'postgres'
-        ? postgresDataSource
+    : dbType === 'sqlite'
+        ? sqliteDataSource
         : mySqlDataSource;
